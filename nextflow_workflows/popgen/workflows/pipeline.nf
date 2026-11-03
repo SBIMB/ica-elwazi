@@ -50,20 +50,20 @@ workflow igg_pipeline {
 
     // remove_sequence_data(sync1, config_file, sequence_dir)
 
-    sync1 = channel.value('ok')
-    step2_jobs = aggregate_census(
-        sync1.combine(ready),
-        config_file,
-        static_config,
-        batches,
-        version_batches,
-        version_genders,
-        version_no,
-        shards,
-    )
+    // step2_jobs = aggregate_census(
+    //     sync1.combine(ready),
+    //     config_file,
+    //     static_config,
+    //     batches,
+    //     version_batches,
+    //     version_genders,
+    //     version_no,
+    //     shards,
+    // )
 
-    sync2 = await_2(config_file, step2_jobs).collect()
+    // sync2 = await_2(config_file, step2_jobs.flatten()).collect()
 
+    sync2 = channel.of('ok')
     subshards = make_subshards(
         sync2,
         config_file,
@@ -83,7 +83,7 @@ workflow igg_pipeline {
         shards,
     )
 
-    sync3 = await_3(config_file, step3_jobs).collect()
+    sync3 = await_3(config_file, step3_jobs.flatten()).collect()
 
     step4_jobs = concat_msvcf(
         sync3,
@@ -98,7 +98,7 @@ workflow igg_pipeline {
         concat_options,
     )
 
-    sync4 = await_4(config_file, step4_jobs).collect()
+    sync4 = await_4(config_file, step4_jobs.flatten()).collect()
 
     step5_jobs = annotate_variant(
         sync4,
@@ -112,7 +112,7 @@ workflow igg_pipeline {
         chroms,
     )
 
-    sync5 = await_5(config_file, step5_jobs).collect()
+    sync5 = await_5(config_file, step5_jobs.flatten()).collect()
 
     results_projects(sync5, config_file, version_no)
 

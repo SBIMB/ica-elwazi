@@ -107,6 +107,10 @@ process upload_directory {
 
     script:
     """
+    exit 0
+
+    ### Undo temp skip
+    
     for file in \$(find -L ${search_path} -type f); do
         path=\$(dirname \$file)
         dest="/data/batch\${path#*batch}/"
