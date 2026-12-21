@@ -69,8 +69,8 @@ process upload_sequence_files {
     """  
     filename=\$(basename ${gvcf})
     dest=${dest_dir}\${filename}
-    #icav2 projectdata upload ${gvcf} \${dest} --project-id ${project_id} -k ${key}
-    #icav2 projectdata upload ${tbi} \${dest}.tbi --project-id ${project_id} -k ${key}
+    icav2 projectdata upload ${gvcf} \${dest} --project-id ${project_id} -k ${key}
+    icav2 projectdata upload ${tbi} \${dest}.tbi --project-id ${project_id} -k ${key}
     """
 }
 
@@ -107,10 +107,6 @@ process upload_directory {
 
     script:
     """
-    exit 0
-
-    ### Undo temp skip
-    
     for file in \$(find -L ${search_path} -type f); do
         path=\$(dirname \$file)
         dest="/data/batch\${path#*batch}/"

@@ -36,32 +36,32 @@ workflow igg_pipeline {
 
     main:
 
-    // step1_jobs = aggregate_gvcf(
-    //     config_file,
-    //     static_config,
-    //     batches,
-    //     version_batches,
-    //     version_genders,
-    //     batch_no,
-    //     shards,
-    // )
+    step1_jobs = aggregate_gvcf(
+        config_file,
+        static_config,
+        batches,
+        version_batches,
+        version_genders,
+        batch_no,
+        shards,
+    )
 
-    // sync1 = await_1(config_file, step1_jobs).collect()
+    sync1 = await_1(config_file, step1_jobs).collect()
 
-    // remove_sequence_data(sync1, config_file, sequence_dir)
+    remove_sequence_data(sync1, config_file, sequence_dir)
 
-    // step2_jobs = aggregate_census(
-    //     sync1.combine(ready),
-    //     config_file,
-    //     static_config,
-    //     batches,
-    //     version_batches,
-    //     version_genders,
-    //     version_no,
-    //     shards,
-    // )
+    step2_jobs = aggregate_census(
+        sync1.combine(ready),
+        config_file,
+        static_config,
+        batches,
+        version_batches,
+        version_genders,
+        version_no,
+        shards,
+    )
 
-    // sync2 = await_2(config_file, step2_jobs.flatten()).collect()
+    sync2 = await_2(config_file, step2_jobs.flatten()).collect()
 
     sync2 = channel.of('ok')
     subshards = make_subshards(
