@@ -63,7 +63,6 @@ workflow igg_pipeline {
 
     sync2 = await_2(config_file, step2_jobs.flatten()).collect()
 
-    sync2 = channel.of('ok')
     subshards = make_subshards(
         sync2,
         config_file,
